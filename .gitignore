@@ -1,0 +1,42 @@
+# Environments
+.env
+.env.local
+.env.*.local
+
+# Python
+backend/venv/
+backend/.env
+backend/aivoa_crm.db
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*,cover
+.hypothesis/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+node_modules/
+dist/
+
+# Logs
+*.log
+logs/
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+testprompt.txt

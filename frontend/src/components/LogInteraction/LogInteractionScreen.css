@@ -1,0 +1,771 @@
+/* CSS for AI-First CRM Log Interaction Screen */
+
+:root {
+  --primary-color: #0055ff;
+  --primary-hover: #0044cc;
+  --bg-color: #f6f8fa;
+  --card-bg: #ffffff;
+  --border-color: #e1e4e8;
+  --text-primary: #24292e;
+  --text-secondary: #586069;
+  --success-color: #28a745;
+  --error-color: #d73a49;
+  --light-blue: #ebf5ff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --border-radius: 8px;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+.log-interaction-screen {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.screen-header {
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.brand-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.dashboard-column {
+  min-width: 0; /* Prevents flex/grid blowouts */
+}
+
+.column-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.main-title {
+  font-size: 1.4rem;
+  font-weight: 650;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  color: var(--text-primary);
+}
+
+/* Form Styles */
+.form-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sub-section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 1rem;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 0.25rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+  background-color: #fafbfc;
+  transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+}
+
+.voice-note-section {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.25rem;
+}
+
+.btn-voice-note {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: underline;
+}
+
+.btn-voice-note:hover {
+  color: var(--primary-hover);
+}
+
+/* Tags and Search Input */
+.tags-input-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tags-input-container input {
+  flex: 1;
+}
+
+.btn-search-add,
+.btn-add-sample {
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-search-add:hover,
+.btn-add-sample:hover {
+  background-color: var(--bg-color);
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  min-height: 24px;
+}
+
+.tag-chip {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tag-chip button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+
+.tag-chip button:hover {
+  color: var(--error-color);
+}
+
+.no-tags {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Sentiment Radio Buttons */
+.sentiment-radio-group {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.sentiment-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.sentiment-label input {
+  cursor: pointer;
+}
+
+.sentiment-label:hover {
+  background-color: var(--bg-color);
+}
+
+.sentiment-label.selected {
+  background-color: var(--light-blue);
+  border-color: rgba(0, 85, 255, 0.2);
+  font-weight: 500;
+}
+
+/* AI Suggested Follow-ups */
+.ai-suggested-followups {
+  background-color: #fafbfc;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.suggested-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.suggestion-item {
+  font-size: 0.85rem;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0.15rem 0.25rem;
+  border-radius: 4px;
+}
+
+.suggestion-item:hover {
+  color: var(--primary-hover);
+  background-color: var(--light-blue);
+  text-decoration: underline;
+}
+
+/* Form Action Button */
+.btn-submit-interaction {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  text-align: center;
+}
+
+.btn-submit-interaction:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.btn-submit-interaction:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Chat Assistant Panel */
+.chat-view-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  height: 600px;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #fafbfc;
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 1.25rem;
+}
+
+.assistant-icon {
+  font-size: 1.5rem;
+}
+
+.header-info h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.header-info p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.chat-messages-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #ffffff;
+}
+
+/* Chat Bubbles */
+.chat-bubble-row {
+  display: flex;
+  width: 100%;
+}
+
+.chat-bubble-row.user {
+  justify-content: flex-end;
+}
+
+.chat-bubble-row.bot {
+  justify-content: flex-start;
+}
+
+.chat-bubble {
+  max-width: 90%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  position: relative;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+}
+
+.chat-bubble.user {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-bottom-right-radius: 2px;
+}
+
+.chat-bubble.bot {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 2px;
+}
+
+.chat-bubble.info {
+  background-color: #e6f6ff;
+  border-color: #b3dbff;
+  color: #004488;
+}
+
+.chat-bubble.success {
+  background-color: #e6ffed;
+  border-color: #b4f8c8;
+  color: #1b5e20;
+}
+
+.chat-bubble.error {
+  background-color: #ffeef0;
+  border-color: #ffd1d6;
+  color: #a61c28;
+}
+
+.bubble-time {
+  font-size: 0.7rem;
+  margin-top: 0.35rem;
+  text-align: right;
+  opacity: 0.7;
+}
+
+/* Chat Input Area */
+.chat-input-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: #fafbfc;
+  border-top: 1px solid var(--border-color);
+}
+
+.chat-input-row textarea {
+  flex: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  resize: none;
+  outline: none;
+  background-color: #fff;
+}
+
+.chat-input-row textarea:focus {
+  border-color: var(--primary-color);
+}
+
+.btn-chat-log {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.btn-chat-log:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-chat-log:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon-a {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* Chat Shortcuts */
+.chat-shortcuts {
+  padding: 0.75rem 1.25rem;
+  background-color: #fff;
+  border-top: 1px solid var(--border-color);
+}
+
+.shortcut-title {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.shortcut-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.shortcut-buttons button {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  padding: 0.15rem 0;
+}
+
+.shortcut-buttons button:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* Recent Interaction List styling */
+.dashboard-bottom {
+  margin-top: 2rem;
+}
+
+.interaction-list-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.list-title {
+  font-size: 1.2rem;
+  font-weight: 650;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.interactions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.interaction-card {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: #fafbfc;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: box-shadow 0.2s;
+}
+
+.interaction-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-hcp-name {
+  font-weight: 650;
+  font-size: 0.95rem;
+  display: block;
+}
+
+.card-hcp-specialty {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.interaction-type-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--light-blue);
+  color: var(--primary-color);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.card-body {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.insight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.2rem;
+}
+
+.insight-tag {
+  background-color: #e6f6ff;
+  color: #0055ff;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 10px;
+}
+
+.action-items-list {
+  margin: 0.2rem 0 0 1rem;
+  padding: 0;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.floating-error {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: #ffeef0;
+  border: 1px solid #ffd1d6;
+  color: #a61c28;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 0.9rem;
+  z-index: 1000;
+}
+
+/* Dot Pulse typing indicator for chat */
+.dot-pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-secondary);
+  animation: pulse 1.2s infinite ease-in-out;
+  margin: 0 2px;
+}
+
+.dot-pulse:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot-pulse:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Structured Card inside Chat Bubble */
+.agent-structured-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.agent-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+.agent-card-header.log-success {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: #1b5e20;
+  border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.agent-card-header.edit-success {
+  background-color: rgba(0, 85, 255, 0.08);
+  color: #0d47a1;
+  border: 1px solid rgba(0, 85, 255, 0.15);
+}
+
+.agent-card-header.dash-info {
+  background-color: rgba(111, 66, 193, 0.08);
+  color: #5a3791;
+  border: 1px solid rgba(111, 66, 193, 0.15);
+}
+
+.agent-card-section {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+}
+
+.agent-card-section .section-title {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 0.25rem;
+}
+
+.agent-card-section .section-content {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.insights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.insights-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.insights-list .bullet-dot {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.insight-item-text {
+  line-height: 1.35;
+}

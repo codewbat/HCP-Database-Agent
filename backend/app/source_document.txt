@@ -1,0 +1,5 @@
+Healthcare integrations must comply with HIPAA regulations. Data encryption at rest and in transit is mandatory. Multi-factor authentication is required for user portals. Healthcare project implementation typically includes security audit (week 1-2), system design (week 3), API integration (week 4-5), and compliance verification (week 6). Product Prodo-X Healthcare tier is priced at $499/month and includes automated medical coding features.
+
+Standard software development follow Agile practices. Core phases: backlog grooming, sprint planning (2-week sprints), code review with mandatory 2-approvals, automated QA checks, and blue-green deployment. Average software project budget is $50,000 for MVP.
+
+Standard business proposal pricing tiers: Basic: $199/month, Professional: $399/month, Enterprise: $999/month. Healthcare templates get a 10% discount for non-profit entities. Timeline is usually structured around milestones.
